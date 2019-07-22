@@ -77,11 +77,10 @@ If you rand file_organize.sh on Subject001 the new folder structure would resemb
 ## Run 1st Level Analysis
 1) $$$still working on this
 
-# Check Results
+## Check Results
 1) Open spm in Matlab by typing the following syntax into Matlab command line "spm fmri"
 2) Click "Results" and navigate to the SPM.mat Results file of interest
 3) Visually explore the analyzed contrasts
 
-#### Analyze Nback Data ####
-
-1) See 
+# Analyze Nback Data
+1) See [this_repo] for analyzing nback data
