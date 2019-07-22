@@ -83,4 +83,4 @@ If you rand file_organize.sh on Subject001 the new folder structure would resemb
 3) Visually explore the analyzed contrasts
 
 # Analyze Nback Data
-1) See [this_repo] for analyzing nback data
+1) See [this_repo](https://github.com/tfettrow/analyze_nback_subject) for analyzing nback data
