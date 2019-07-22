@@ -1,7 +1,7 @@
 README for the Crunch Analysis Software
 
 # General Workflow
-Data is stored in files, either .ima and .xlsx for RAW data and .nii, .img, .txt or .mat for PROCESSED data. Each script 
+Data is stored in files, either .ima and .xlsx for Raw data and .nii, .img, .txt or .mat for Processed data. Each script 
 loads data from previous processing steps and saves output in new files. There is a 
 certain order in which scripts should be called.
 
