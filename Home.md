@@ -3,32 +3,12 @@ README for the Crunch Analysis Software
 # General Workflow
 Data is stored in files, either .ima and .xlsx for Raw data and .nii, .img, .txt or .mat for Processed data. Each script loads data from previous processing steps and saves output in new files. There is a certain order in which scripts should be called.
 
-## File/folder naming convention
-The code expects a certain file and folder structure and may fail if that is not met. 
-
-### Folders
-When transferring the raw data to the shared drive it is important to follow the folder structure shown below. Place all of the contents of the MR session in the MRI_files folder and export the nback results to .xlsx and place in Nback_files folder.
-* CRUNCH
-  * Subject001
-    * Raw
-      * MRI_files
-      * Nback_files
-        * nback_results.xlsx
-  * Subject002
-    * Raw
-      * MRI_files
-      * Nback_files
-        * nback_results.xlsx
-   
 ## Cloning Repositories for your use
-
-* I suggest downloading sourcetree to help manage your local repositories [here](https://www.sourcetreeapp.com/)
+* Suggest downloading sourcetree or Github Desktop to help manage your local repositories [here](https://www.sourcetreeapp.com/)
 * Clone this repository [Crunch_Shell_Scripts](https://github.com/tfettrow/Crunch_Shell_Scripts), [Crunch_Matlab](https://github.com/tfettrow/Crunch_Matlab), and [MR_Templates](https://github.com/tfettrow/MR_Templates) by following one of these [methods](https://confluence.atlassian.com/bitbucket/clone-a-repository-223217891.html)
 * Easiest solution I have found so far is to clone these repositories to your personal folder in the shared drive
 
-# FMRI Processing Steps ####
-
-## Unpack Raw Data
+# Unpack Raw Data
 1) In file_organize.sh change the variable "subjects" to include the name/s of the subject/s you would like to process
 2) Run file_organize.sh from terminal command line
 3) Visually check that the appropriate folder structures were created and files were moved and named appropriately.
@@ -53,7 +33,13 @@ If you rand file_organize.sh on Subject001 the new folder structure would resemb
       * Nback_files
         * nback_results.xlsx
 
+## File/folder naming convention
+The code expects a certain file and folder structure and may fail if that is not met. 
 
+
+
+
+# FMRI Processing Steps ####
 ## Create fieldmaps 
 1) In fsl_fieldmap_correction.sh change the variable "subjects" to include the name/s of the subject/s you would like to process
 2) Run fsl_fieldmap_correction.sh from terminal command line
@@ -88,3 +74,6 @@ If you rand file_organize.sh on Subject001 the new folder structure would resemb
 
 # Analyze Nback Data
 1) See [this_repo](https://github.com/tfettrow/analyze_nback_subject) for analyzing nback data
+
+
+# DWI Processing Steps ####
