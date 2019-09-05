@@ -45,7 +45,7 @@ The code expects a certain file and folder structure and may fail if that is not
 1) In the preprocess_fmri.sh change the "subjects" variable to the name of the subject/s you would like to process
 2) In the preprocess_fmri.sh change the "preprocessing_steps" to the preprocessing step you would like to complete in the following order:
       * slicetime_fmri
-      * art fmri
+      * art_fmri (this requires installation of Conn18a)
       * merge_distmap
       * create_fieldmap_fmri
       * create_vdm_fmri
