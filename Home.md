@@ -40,28 +40,23 @@ The code expects a certain file and folder structure and may fail if that is not
 
 
 # FMRI Processing Steps ####
-## Create fieldmaps 
-1) In fsl_fieldmap_correction.sh change the variable "subjects" to include the name/s of the subject/s you would like to process
-2) Run fsl_fieldmap_correction.sh from terminal command line
-
 
 ## Preprocess fmri (realign creates two types of files "realigned and unwarpedRealigned"(vdm corrected) and the following steps continue to process both sets of files)
 1) In the preprocess_fmri.sh change the "subjects" variable to the name of the subject/s you would like to process
 2) In the preprocess_fmri.sh change the "preprocessing_steps" to the preprocessing step you would like to complete in the following order:
-* create_vdm
-* realign_fmri	
 * slicetime_fmri
-* coregister_fmri
+* art fmri
+* merge_distmap
+* create_fieldmap_fmri
+* create_vdm_fmri
+* coregister_fmri_to_vdm
+* realign_unwarp_fmri	
 * segment_fmri
-* $$$still working on normalization
-* $$$still working on smooth
+* skull_strip_t1
 3) Run preprocess_fmri.sh from terminal command line
 4) Repeat steps 2-3 until completed all preprocessing steps (you can run all steps at once or run one step at a time)
 
 ## Run ANTs or SPM Normalization
-1) $$$still working on this
-
-## Run ART
 1) $$$still working on this
 
 ## Run 1st Level Analysis
