@@ -12,7 +12,7 @@ Data is stored in files, either .ima and .xlsx for Raw data and .nii, .img, .txt
 1) In file_organize.sh change the variable "subjects" to include the name/s of the subject/s you would like to process
 2) Run file_organize.sh from terminal command line
 3) Visually check that the appropriate folder structures were created and files were moved and named appropriately.
-If you rand file_organize.sh on Subject001 the new folder structure would resemble the folder structure shown below.
+If you run file_organize.sh on Subject001 the new folder structure would resemble the folder structure shown below.
 * CRUNCH
   * Subject001
     * Figures
