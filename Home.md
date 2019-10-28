@@ -8,7 +8,10 @@ Data is stored in files, either .ima and .xlsx for Raw data and .nii, .img, .txt
 * Clone this repository [Crunch_Shell_Scripts](https://github.com/tfettrow/Crunch_Shell_Scripts), [Crunch_Matlab](https://github.com/tfettrow/Crunch_Matlab), and [MR_Templates](https://github.com/tfettrow/MR_Templates) by following one of these [methods](https://confluence.atlassian.com/bitbucket/clone-a-repository-223217891.html)
 * Easiest solution I have found so far is to clone these repositories to your personal folder in the shared drive
 
-# Create file settings document
+# Create File Settings Document
+* Copy the text below into a .txt file, named files_settings.txt, and place in subject level folder
+* The `#` is treated as a comment, so any line that contains `#` will not be read
+* This file will be read for every function called throughout the processing steps 
 `# Raw_Data_Folder_Name,Processed_Data_Folder_Name,Processed_Data_File_Name`
 `# some things to be careful of:`
 `# 1) no spaces after commas`
