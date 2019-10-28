@@ -9,7 +9,7 @@ Data is stored in files, either .ima and .xlsx for Raw data and .nii, .img, .txt
 * Easiest solution I have found so far is to clone these repositories to your personal folder in the shared drive
 
 # Create File Settings Document
-* Copy the text below into a .txt file, named files_settings.txt, and place in subject level folder
+* Copy and edit (with respect to your data files) the the text below into a .txt file, named files_settings.txt, and place in subject level folder
 * The `#` is treated as a comment, so any line that contains `#` will not be read
 * This file will be read for every function called throughout the processing steps 
 
