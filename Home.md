@@ -44,7 +44,7 @@ The code expects a certain file and folder structure and may fail if that is not
 
 # FMRI Processing Steps ####
 
-## Preprocess fmri (realign creates two types of files "realigned and unwarpedRealigned"(vdm corrected) and the following steps continue to process both sets of files)
+## Preprocess fmri
 1) In the preprocess_fmri.sh change the "subjects" variable to the name of the subject/s you would like to process
 2) In the preprocess_fmri.sh change the "preprocessing_steps" to the preprocessing step you would like to complete in the following order:
       * slicetime_fmri
