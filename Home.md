@@ -14,9 +14,13 @@ Data is stored in files, either .ima and .xlsx for Raw data and .nii, .img, .txt
 * This file will be read for every function called throughout the processing steps 
 
 `# Raw_Data_Folder_Name,Processed_Data_Folder_Name,Processed_Data_File_Name`
+
 `# some things to be careful of:`
+
 `# 1) no spaces after commas`
+
 `# 2) If there are multiple functional runs and fieldmaps, order the fieldmaps so that they correspond to the appropriate functional run`
+
 `# 3) Place a # in the row that you would like to exclude from processing`
 `#################################################################################`
 `T1_MPRAGE_SAG_ISO_8MM_0006,02_T1,T1,t1`
