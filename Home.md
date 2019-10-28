@@ -8,6 +8,9 @@ Data is stored in files, either .ima and .xlsx for Raw data and .nii, .img, .txt
 * Clone this repository [Crunch_Shell_Scripts](https://github.com/tfettrow/Crunch_Shell_Scripts), [Crunch_Matlab](https://github.com/tfettrow/Crunch_Matlab), and [MR_Templates](https://github.com/tfettrow/MR_Templates) by following one of these [methods](https://confluence.atlassian.com/bitbucket/clone-a-repository-223217891.html)
 * Easiest solution I have found so far is to clone these repositories to your personal folder in the shared drive
 
+# Create file settings document
+* 
+
 # Unpack Raw Data
 1) In file_organize.sh change the variable "subjects" to include the name/s of the subject/s you would like to process
 2) Run file_organize.sh from terminal command line
