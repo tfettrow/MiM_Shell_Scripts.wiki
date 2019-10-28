@@ -12,6 +12,7 @@ Data is stored in files, either .ima and .xlsx for Raw data and .nii, .img, .txt
 * Copy the text below into a .txt file, named files_settings.txt, and place in subject level folder
 * The `#` is treated as a comment, so any line that contains `#` will not be read
 * This file will be read for every function called throughout the processing steps 
+
 `# Raw_Data_Folder_Name,Processed_Data_Folder_Name,Processed_Data_File_Name`
 `# some things to be careful of:`
 `# 1) no spaces after commas`
