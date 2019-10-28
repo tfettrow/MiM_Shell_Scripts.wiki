@@ -9,8 +9,7 @@ Data is stored in files, either .ima and .xlsx for Raw data and .nii, .img, .txt
 * Easiest solution I have found so far is to clone these repositories to your personal folder in the shared drive
 
 # Create file settings document
-* #################################################################################
-# Raw_Data_Folder_Name,Processed_Data_Folder_Name,Processed_Data_File_Name
+`# Raw_Data_Folder_Name,Processed_Data_Folder_Name,Processed_Data_File_Name
 # some things to be careful of:
 # 1) no spaces after commas
 # 2) If there are multiple functional runs and fieldmaps, order the fieldmaps so that they correspond to the appropriate funcation run
@@ -31,7 +30,7 @@ FMRI02_RUN2_0025,06_Nback,fMRI_Run2,functional_run
 FMRI02_RUN3_0027,06_Nback,fMRI_Run3,functional_run
 FMRI02_RUN4_0029,06_Nback,fMRI_Run4,functional_run
 #ASL_2D_TRA_FULLBRAIN_0031,07_ASL,ASL_Run1,asl
-EP2D_DIFF_5B0_DTI_64DIR_0037,08_DWI,DWI,dwi
+EP2D_DIFF_5B0_DTI_64DIR_0037,08_DWI,DWI,dwi `
 
 # Unpack Raw Data
 1) In file_organize.sh change the variable "subjects" to include the name/s of the subject/s you would like to process
