@@ -104,19 +104,19 @@ The code expects a certain file and folder structure and may fail if that is not
       * decide whether to include outliers as covariates or "chop" the run
       * if chopping, populate the outlier_removal_settings.txt accordingly
 
-'#################################################################################'
+`#################################################################################`
 
-'# Processed_Data_Folder_Name,run number (actual number),desired start volume (actual number), desired final volume (actual number)'
+`# Processed_Data_Folder_Name,run number (actual number),desired start volume (actual number), desired final volume (actual number)`
 
-'# some things to be careful of:'
+`# some things to be careful of:`
 
-'# 1) no spaces after commas'
+`# 1) no spaces after commas`
 
-'# 2) place NA in the volume section if unchanged from original'
+`# 2) place NA in the volume section if unchanged from original`
 
-'#################################################################################'
+`#################################################################################`
 
-'05_MotorImagery,1,10,NA'
+`05_MotorImagery,1,10,NA`
 
 ## Run ANTs or SPM Normalization
 1) $$$still working on this
