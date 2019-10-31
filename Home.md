@@ -103,7 +103,6 @@ The code expects a certain file and folder structure and may fail if that is not
 5) Check for outliers:
       * decide whether to include outliers as covariates or "chop" the run
       * if chopping, populate the outlier_removal_settings.txt accordingly
-For example: 
 
 `#################################################################################`
 
