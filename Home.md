@@ -97,7 +97,7 @@ The code expects a certain file and folder structure and may fail if that is not
       * create_vdm_fmri
       * coregister_fmri_to_MeanFM
       * realign_unwarp_fmri	
-      * art_fmri
+      * art_fmri (if outliers STOP running steps and see step "OUTLIERS!!")
 3) Run preprocess_fmri.sh from terminal command line
 4) Repeat steps 2-3 until completed all preprocessing steps (you can run all steps at once or run one step at a time)
 5) Check for outliers:
@@ -118,8 +118,11 @@ The code expects a certain file and folder structure and may fail if that is not
 
 `05_MotorImagery,1,10,NA`
 
+6) If removing outliers and the outlier_removal_settings.txt file is updated (see above) then run the following step  
+
+
 ## Run ANTs or SPM Normalization
-1) $$$still working on this
+1) 
 
 ## Run 1st Level Analysis
 1) $$$still working on this
