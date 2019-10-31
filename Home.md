@@ -101,7 +101,7 @@ The code expects a certain file and folder structure and may fail if that is not
 3) Run preprocess_fmri.sh from terminal command line
 4) Repeat steps 2-3 until completed all preprocessing steps (you can run all steps at once or run one step at a time)
 
-OUTLIERS!!) Check for outliers:
+OUTLIERS!!:
       * decide whether to include outliers as covariates or "chop" the run
       * if chopping, populate the outlier_removal_settings.txt accordingly
 
@@ -120,7 +120,8 @@ OUTLIERS!!) Check for outliers:
 `05_MotorImagery,1,10,NA`
 
 6) "remove_outlier_volumes" 
-
+    
+     * run remove_outlier_volumes then return to the s
 
 ## Run ANTs or SPM Normalization
 1) 
