@@ -92,16 +92,31 @@ The code expects a certain file and folder structure and may fail if that is not
 1) In the preprocess_fmri.sh change the "subjects" variable to the name of the subject/s you would like to process
 2) In the preprocess_fmri.sh change the "preprocessing_steps" to the preprocessing step you would like to complete in the following order:
       * slicetime_fmri
-      * art_fmri (this requires installation of Conn18a)
       * merge_distmap
       * create_fieldmap_fmri
       * create_vdm_fmri
-      * coregister_fmri_to_vdm
+      * coregister_fmri_to_MeanFM
       * realign_unwarp_fmri	
-      * segment_fmri
-      * skull_strip_t1
+      * art_fmri
 3) Run preprocess_fmri.sh from terminal command line
 4) Repeat steps 2-3 until completed all preprocessing steps (you can run all steps at once or run one step at a time)
+5) Check for outliers:
+      * decide whether to include outliers as covariates or "chop" the run
+      * if chopping, populate the outlier_removal_settings.txt accordingly
+
+'#################################################################################'
+
+'# Processed_Data_Folder_Name,run number (actual number),desired start volume (actual number), desired final volume (actual number)'
+
+'# some things to be careful of:'
+
+'# 1) no spaces after commas'
+
+'# 2) place NA in the volume section if unchanged from original'
+
+'#################################################################################'
+
+'05_MotorImagery,1,10,NA'
 
 ## Run ANTs or SPM Normalization
 1) $$$still working on this
