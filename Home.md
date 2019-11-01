@@ -97,7 +97,15 @@ The code expects a certain file and folder structure and may fail if that is not
       * create_vdm_fmri
       * coregister_fmri_to_MeanFM
       * realign_unwarp_fmri	
-      * art_fmri (if outliers STOP running steps and see step "OUTLIERS!!")
+      * art_fmri 
+           * if outliers STOP and see step "OUTLIERS!!"! do not run next step. Only run next step after removing outliers.
+      * coregister_t1_to_MeanFM
+      * segment_t1
+      * spm_norm_fmri
+      * spm_norm_t1
+      * level_one_stats
+      * skull_strip_t1_4_ants
+      * 
 3) Run preprocess_fmri.sh from terminal command line
 4) Repeat steps 2-3 until completed all preprocessing steps (you can run all steps at once or run one step at a time)
 
@@ -121,18 +129,14 @@ OUTLIERS!!:
 
 6) "remove_outlier_volumes" 
     
-     * run remove_outlier_volumes then return to the s
-
-## Run ANTs or SPM Normalization
-1) 
-
-## Run 1st Level Analysis
-1) $$$still working on this
+     * run remove_outlier_volumes
+     * then process_fmri_subject.sh
 
 ## Check Results
 1) Open spm in Matlab by typing the following syntax into Matlab command line "spm fmri"
 2) Click "Results" and navigate to the SPM.mat Results file of interest
 3) Visually explore the analyzed contrasts
+4) ...
 
 # Analyze Nback Data
 1) See [this_repo](https://github.com/tfettrow/analyze_nback_subject) for analyzing nback data
