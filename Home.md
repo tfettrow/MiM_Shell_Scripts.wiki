@@ -16,7 +16,6 @@ Data is stored in files, either .ima and .xlsx for Raw data and .nii, .img, .txt
 If you run file_organize.sh on Subject001 the new folder structure would resemble the folder structure shown below.
 * CRUNCH
   * Subject001
-    * Figures
     * Processed
       * MRI_files
         * 02_T1
