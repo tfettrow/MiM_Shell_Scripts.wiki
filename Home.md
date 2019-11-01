@@ -13,20 +13,15 @@ Data is stored in files, either .ima and .xlsx for Raw data and .nii, .img, .txt
 2) In file_organize.sh change the variable "subjects" to include the name/s of the subject/s you would like to process
 3) Run file_organize.sh from terminal command line
 4) Visually check that the appropriate folder structures were created and files were moved and named appropriately.
-If you run file_organize.sh on Subject001 the new folder structure would resemble the folder structure shown below.
+If you run file_organize.sh on Subject001 the new folder structure would resemble the folder structure shown below. The Processed Folder Names are up to the user and specified in the file_settings.txt
 * CRUNCH
   * Subject001
     * Processed
       * MRI_files
-        * 02_T1
-        * 03_Fieldmaps
-        * 04_rsfMRI
-        * 05_MotorImagery
-        * 06_Nback
-        * 07_ASL
-        * 08_DWI
-        * 09_Perfusion
-      * Nback_files
+        * ProcessedFolderName01
+        * ProcessedFolderName02
+        * ProcessedFolderName03
+        * ProcessedFolderName04
     * Raw
       * MRI_files
 
