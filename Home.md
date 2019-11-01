@@ -98,20 +98,26 @@ The code expects a certain file and folder structure and may fail if that is not
       * coregister_fmri_to_MeanFM
       * realign_unwarp_fmri	
       * art_fmri 
-           * if outliers STOP and see step "OUTLIERS!!"! do not run next step. Only run next step after removing outliers.
+           * DO NOT RUN FURTHER STEP UNTIL YOU CHECK ART OUTPUT!!
+           *  decide whether to include outliers as covariates or "chop" the run
+           * run remove_outlier_volumes      
+      * if chopping, populate the outlier_removal_settings.txt accordingly
       * coregister_t1_to_MeanFM
       * segment_t1
       * spm_norm_fmri
       * spm_norm_t1
       * level_one_stats
+######################################
       * skull_strip_t1_4_ants
-      * 
+      * n4_bias_correction
+      * ants_registration_Func_2_T1
+      * ants_apply_transform_Func_2_T1
+      * ants_apply_transform_Func_2_MNI
+      * smooth_fmri_ants
+      * level_one_stats_ants
 3) Run preprocess_fmri.sh from terminal command line
 4) Repeat steps 2-3 until completed all preprocessing steps (you can run all steps at once or run one step at a time)
 
-OUTLIERS!!:
-      * decide whether to include outliers as covariates or "chop" the run
-      * if chopping, populate the outlier_removal_settings.txt accordingly
 
 `#################################################################################`
 
@@ -127,10 +133,6 @@ OUTLIERS!!:
 
 `05_MotorImagery,1,10,NA`
 
-6) "remove_outlier_volumes" 
-    
-     * run remove_outlier_volumes
-     * then process_fmri_subject.sh
 
 ## Check Results
 1) Open spm in Matlab by typing the following syntax into Matlab command line "spm fmri"
