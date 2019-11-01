@@ -53,8 +53,8 @@ The code expects a certain file and folder structure and may fail if that is not
       * art_fmri 
            * DO NOT RUN FURTHER STEP UNTIL YOU CHECK ART OUTPUT!!
            * decide whether to include outliers as covariates or "chop" the run
+           * if chopping, populate the outlier_removal_settings.txt accordingly
            * run remove_outlier_volumes      
-      * if chopping, populate the outlier_removal_settings.txt accordingly
       * coregister_t1_to_MeanFM
       * segment_t1
       * spm_norm_fmri
