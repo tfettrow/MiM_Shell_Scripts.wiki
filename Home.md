@@ -34,8 +34,8 @@ The code expects a certain file and folder structure and may fail if that is not
 # FMRI Processing Steps ####
 
 ## Preprocess fmri
-1) In the preprocess_fmri.sh change the "subjects" variable to the name of the subject/s you would like to process
-2) In the preprocess_fmri.sh change the "preprocessing_steps" to the preprocessing step you would like to complete in the following order:
+1) In the process_fmri_subject.sh change the "subjects" variable to the name of the subject/s you would like to process
+2) In the process_fmri_subject.sh change the "preprocessing_steps" to the preprocessing step you would like to complete in the following order:
       * slicetime_fmri
       * merge_distmap
       * create_fieldmap_fmri
@@ -60,7 +60,7 @@ The code expects a certain file and folder structure and may fail if that is not
       * ants_apply_transform_Func_2_MNI
       * smooth_fmri_ants
       * level_one_stats_ants
-3) Run preprocess_fmri.sh from terminal command line
+3) Run process_fmri_subject.sh from terminal command line
 4) Repeat steps 2-3 until completed all preprocessing steps (you can run all steps at once or run one step at a time)
 
 ## Check Results
