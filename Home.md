@@ -30,8 +30,6 @@ If you run file_organize.sh on Subject001 the new folder structure would resembl
       * Nback_files
     * Raw
       * MRI_files
-      * Nback_files
-        * nback_results.xlsx
 
 ## File/folder naming convention
 The code expects a certain file and folder structure and may fail if that is not met. 
