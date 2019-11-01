@@ -9,16 +9,16 @@ Data is stored in files, either .ima and .xlsx for Raw data and .nii, .img, .txt
 * Easiest solution I have found so far is to clone these repositories to your personal folder in the shared drive
 
 # Unpack Raw Data
-1) In file_organize.sh change the variable "subjects" to include the name/s of the subject/s you would like to process
-2) Run file_organize.sh from terminal command line
-3) Visually check that the appropriate folder structures were created and files were moved and named appropriately.
+1) Edit the file_settings.txt and place in the subject folder.
+2) In file_organize.sh change the variable "subjects" to include the name/s of the subject/s you would like to process
+3) Run file_organize.sh from terminal command line
+4) Visually check that the appropriate folder structures were created and files were moved and named appropriately.
 If you run file_organize.sh on Subject001 the new folder structure would resemble the folder structure shown below.
 * CRUNCH
   * Subject001
     * Figures
     * Processed
       * MRI_files
-        * 01_Localizer
         * 02_T1
         * 03_Fieldmaps
         * 04_rsfMRI
@@ -60,6 +60,7 @@ The code expects a certain file and folder structure and may fail if that is not
       * spm_norm_fmri
       * spm_norm_t1
       * level_one_stats
+           * Make sure the Condition_Onsets.csv are placed in the fMRI data folder
       * skull_strip_t1_4_ants
       * n4_bias_correction
       * ants_registration_Func_2_T1
