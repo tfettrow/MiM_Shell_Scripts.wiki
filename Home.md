@@ -8,53 +8,6 @@ Data is stored in files, either .ima and .xlsx for Raw data and .nii, .img, .txt
 * Clone this repository [Crunch_Shell_Scripts](https://github.com/tfettrow/Crunch_Shell_Scripts), [Crunch_Matlab](https://github.com/tfettrow/Crunch_Matlab), and [MR_Templates](https://github.com/tfettrow/MR_Templates) by following one of these [methods](https://confluence.atlassian.com/bitbucket/clone-a-repository-223217891.html)
 * Easiest solution I have found so far is to clone these repositories to your personal folder in the shared drive
 
-# Create File Settings Document
-* Copy and edit (with respect to your data files) the the text below into a .txt file, named files_settings.txt, and place in subject level folder
-* The `#` is treated as a comment, so any line that contains `#` will not be read
-* This file will be read for every function called throughout the processing steps 
-
-`# Raw_Data_Folder_Name,Processed_Data_Folder_Name,Processed_Data_File_Name`
-
-`# some things to be careful of:`
-
-`# 1) no spaces after commas`
-
-`# 2) If there are multiple functional runs and fieldmaps, order the fieldmaps so that they correspond to the appropriate functional run`
-
-`# 3) Place a # in the row that you would like to exclude from processing`
-`#################################################################################`
-`T1_MPRAGE_SAG_ISO_8MM_0006,02_T1,T1,t1`
-
-`FMRI-DISTMAP_AP_0013,03_Fieldmaps/Fieldmap_imagery,DistMap_AP,fmri_fieldmap`
-
-`FMRI-DISTMAP_PA_0011,03_Fieldmaps/Fieldmap_imagery,DistMap_PA,fmri_fieldmap`
-
-`FMRI-DISTMAP_AP_0021,03_Fieldmaps/Fieldmap_nback,DistMap_AP,fmri_fieldmap`
-
-`FMRI-DISTMAP_PA_0019,03_Fieldmaps/Fieldmap_nback,DistMap_PA,fmri_fieldmap`
-
-`EP2D_DIFF_5B0_DISTMAP_AP_0035,03_Fieldmaps/Fieldmap_dti,DistMap_AP,dti_fieldmap`
-
-`EP2D_DIFF_5B0_DISTMAP_PA_0036,03_Fieldmaps/Fieldmap_dti,DistMap_PA,dti_fieldmap`
-
-`RESTSTATE-FMRI_8MIN_0009,04_rsfMRI,RestingState,restingstate`
-
-`FMRI01_RUN1_0015,05_MotorImagery,fMRI_Run1,functional_run`
-
-`FMRI01_RUN2_0017,05_MotorImagery,fMRI_Run2,functional_run`
-
-`FMRI02_RUN1_0023,06_Nback,fMRI_Run1,functional_run`
-
-`FMRI02_RUN2_0025,06_Nback,fMRI_Run2,functional_run`
-
-`FMRI02_RUN3_0027,06_Nback,fMRI_Run3,functional_run`
-
-`FMRI02_RUN4_0029,06_Nback,fMRI_Run4,functional_run`
-
-`#ASL_2D_TRA_FULLBRAIN_0031,07_ASL,ASL_Run1,asl`
-
-`EP2D_DIFF_5B0_DTI_64DIR_0037,08_DWI,DWI,dwi `
-
 # Unpack Raw Data
 1) In file_organize.sh change the variable "subjects" to include the name/s of the subject/s you would like to process
 2) Run file_organize.sh from terminal command line
@@ -99,7 +52,7 @@ The code expects a certain file and folder structure and may fail if that is not
       * realign_unwarp_fmri	
       * art_fmri 
            * DO NOT RUN FURTHER STEP UNTIL YOU CHECK ART OUTPUT!!
-           *  decide whether to include outliers as covariates or "chop" the run
+           * decide whether to include outliers as covariates or "chop" the run
            * run remove_outlier_volumes      
       * if chopping, populate the outlier_removal_settings.txt accordingly
       * coregister_t1_to_MeanFM
@@ -107,7 +60,6 @@ The code expects a certain file and folder structure and may fail if that is not
       * spm_norm_fmri
       * spm_norm_t1
       * level_one_stats
-######################################
       * skull_strip_t1_4_ants
       * n4_bias_correction
       * ants_registration_Func_2_T1
@@ -117,22 +69,6 @@ The code expects a certain file and folder structure and may fail if that is not
       * level_one_stats_ants
 3) Run preprocess_fmri.sh from terminal command line
 4) Repeat steps 2-3 until completed all preprocessing steps (you can run all steps at once or run one step at a time)
-
-
-`#################################################################################`
-
-`# Processed_Data_Folder_Name,run number (actual number),desired start volume (actual number), desired final volume (actual number)`
-
-`# some things to be careful of:`
-
-`# 1) no spaces after commas`
-
-`# 2) place NA in the volume section if unchanged from original`
-
-`#################################################################################`
-
-`05_MotorImagery,1,10,NA`
-
 
 ## Check Results
 1) Open spm in Matlab by typing the following syntax into Matlab command line "spm fmri"
