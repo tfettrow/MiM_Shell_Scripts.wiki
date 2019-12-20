@@ -10,10 +10,9 @@ Data is stored in files, either .ima and .xlsx for Raw data and .nii, .img, .txt
 
 # Unpack Raw Data
 1) Edit the file_settings.txt and place in the subject folder.
-2) In file_organize.sh change the variable "subjects" to include the name/s of the subject/s you would like to process
-3) Run file_organize.sh from terminal command line
-4) Visually check that the appropriate folder structures were created and files were moved and named appropriately.
-If you run file_organize.sh on Subject001 the new folder structure would resemble the folder structure shown below. The Processed Folder Names are up to the user and specified in the file_settings.txt
+2) Run file_organize.sh <ID> from terminal command line, with ID replaced with the subject ID you would like to process.
+3) Visually check that the appropriate folder structures were created and files were moved and named appropriately.
+If you run file_organize.sh on Subject001 the new folder structure would resemble the folder structure shown below. The Processed Folder Names are up to the user and specified in the file_settings.txt.
 * CRUNCH
   * Subject001
     * Processed
@@ -28,18 +27,17 @@ If you run file_organize.sh on Subject001 the new folder structure would resembl
 ## File/folder naming convention
 The code expects a certain file and folder structure and may fail if that is not met. 
 
-
-
+# Save Subject Information
+2) Run save_subject_info.sh <ID> from terminal command line, with ID replaced with the subject ID you would like to process.
 
 # FMRI Processing Steps ####
 
 ## Preprocess fmri
-1) In the process_fmri_subject.sh change the "subjects" variable to the name of the subject/s you would like to process
-2) In the process_fmri_subject.sh change the "preprocessing_steps" to the preprocessing step you would like to complete in the following order:
+1) All processing steps should be submitted as SLURM jobs through process_subject.batch. In the process_subject.batch change the "subject" variable to the ID of the subject you would like to process and the "name" to the subject ID so you can easily track the job.
+
+2) Within process_subject.batch, call the preprocess_fmri.sh with arguments of 1) subject and 2) "preprocessing_steps" to the preprocessing step you would like to complete in the following order:
       * slicetime_fmri
-      * merge_distmap
       * create_fieldmap_fmri
-      * create_vdm_fmri
       * coregister_fmri_to_MeanFM
       * realign_unwarp_fmri	
       * art_fmri 
@@ -60,7 +58,7 @@ The code expects a certain file and folder structure and may fail if that is not
       * ants_apply_transform_Func_2_MNI
       * smooth_fmri_ants
       * level_one_stats_ants
-3) Run process_fmri_subject.sh from terminal command line
+3) Run process_subject.batch <ID> <preprocessing_step1> <preprocessing_step2> <etc> from terminal command line
 4) Repeat steps 2-3 until completed all preprocessing steps (you can run all steps at once or run one step at a time)
 
 ## Check Results
@@ -72,5 +70,9 @@ The code expects a certain file and folder structure and may fail if that is not
 # Analyze Nback Data
 1) See [this_repo](https://github.com/tfettrow/analyze_nback_subject) for analyzing nback data
 
-
+# Resting State Processing Steps ####
+In progress..
 # DWI Processing Steps ####
+In progress..
+# ASL Processing Steps ####
+In progress..
