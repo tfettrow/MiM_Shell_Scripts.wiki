@@ -10,7 +10,7 @@ Data is stored in files, either .ima and .xlsx for Raw data and .nii, .img, .txt
 
 # Unpack Raw Data
 1) Edit the file_settings.txt and place in the subject folder.
-2) `Run file_organize.sh ID` from terminal command line, with `ID` replaced with the subject ID you would like to process.
+2) `Run file_organize.sh <ID>` from terminal command line, with `ID` replaced with the subject ID you would like to process.
 3) Visually check that the appropriate folder structures were created and files were moved and named appropriately.
 If you run file_organize.sh on Subject001 the new folder structure would resemble the folder structure shown below. The Processed Folder Names are up to the user and specified in the file_settings.txt.
 * CRUNCH
@@ -35,7 +35,7 @@ The code expects a certain file and folder structure and may fail if that is not
 ## Preprocess fmri
 1) All processing steps should be submitted as SLURM jobs through process_subject.batch. In the process_subject.batch change the "subject" variable to the ID of the subject you would like to process and the "name" to the subject ID so you can easily track the job.
 
-2) Within process_subject.batch, call the preprocess_fmri.sh with arguments of 1) subject and 2) "preprocessing_steps" to the preprocessing step you would like to complete in the following order:
+2) Within process_subject.batch, call preprocess_fmri.sh with arguments of 1) subject and 2) "preprocessing_steps" to the preprocessing step you would like to complete in the following order:
       * slicetime_fmri
       * create_fieldmap_fmri
       * coregister_fmri_to_MeanFM
@@ -49,7 +49,7 @@ The code expects a certain file and folder structure and may fail if that is not
       * segment_t1
       * spm_norm_fmri
       * spm_norm_t1
-      * level_one_stats
+      * level_one_stats (modify contrasts)
            * Make sure the Condition_Onsets.csv are placed in the fMRI data folder
       * skull_strip_t1_4_ants
       * n4_bias_correction
@@ -58,20 +58,61 @@ The code expects a certain file and folder structure and may fail if that is not
       * ants_apply_transform_Func_2_MNI
       * smooth_fmri_ants
       * level_one_stats_ants
-3) Run process_subject.batch <ID> <preprocessing_step1> <preprocessing_step2> <etc> from terminal command line
-4) Repeat steps 2-3 until completed all preprocessing steps (you can run all steps at once or run one step at a time)
+3) Repeat steps 1-2 until completed all preprocessing steps (you can run all steps at once or run one step at a time)
 
 ## Check Results
 1) Open spm in Matlab by typing the following syntax into Matlab command line "spm fmri"
 2) Click "Results" and navigate to the SPM.mat Results file of interest
 3) Visually explore the analyzed contrasts
-4) ...
+
+# Resting State Processing Steps ####
+* Assuming you started with fMRI preprocessing and already have unpacked all Raw data and saved subject info... if not see above.
+
+## Preprocess Resting State
+1) All processing steps should be submitted as SLURM jobs through process_subject.batch. In the process_subject.batch change the "subject" variable to the ID of the subject you would like to process and the "name" to the subject ID so you can easily track the job.
+
+2) Within process_subject.batch, call preprocess_restingstate.sh with arguments of 1) subject and 2) "preprocessing_steps" to the preprocessing step you would like to complete in the following order:
+      * slicetime_fmri
+      * create_fieldmap_fmri
+      * coregister_fmri_to_MeanFM
+      * realign_unwarp_fmri	
+      * art_fmri 
+          
+      * coregister_t1_to_MeanFM
+      * segment_t1
+      * spm_norm_fmri
+      * spm_norm_t1
+      * level_one_stats (modify contrasts)
+          
+      * skull_strip_t1_4_ants
+      * n4_bias_correction
+      * ants_registration_Func_2_T1
+      * ants_apply_transform_Func_2_T1
+      * ants_apply_transform_Func_2_MNI
+      * smooth_fmri_ants
+      * level_one_stats_ants
+
+      * slicetime_restingstate
+      * create_fieldmap_restingstate
+      * coregister_restingstate_to_MeanFM
+      * realign_unwarp_restingstate
+      * art_restingstate
+           * DO NOT RUN FURTHER STEP UNTIL YOU CHECK ART OUTPUT!!
+           * decide whether to include outliers as covariates or "chop" the run
+           * if chopping, populate the outlier_removal_settings.txt accordingly
+           * run remove_outlier_volumes      
+      * coregister_t1_to_MeanFM
+      * copy_skullstripped_biascorrected_t1_4_ants
+      * n4_bias_correct
+      * ants_norm_restingstate
+      * smooth_restingstate_ants
+3) Repeat steps 1-2 until completed all preprocessing steps (you can run all steps at once or run one step at a time)
+
+## Check Results
 
 # Analyze Nback Data
 1) See [this_repo](https://github.com/tfettrow/analyze_nback_subject) for analyzing nback data
 
-# Resting State Processing Steps ####
-In progress..
 # DWI Processing Steps ####
 In progress..
 # ASL Processing Steps ####
