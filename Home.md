@@ -72,26 +72,6 @@ The code expects a certain file and folder structure and may fail if that is not
 1) All processing steps should be submitted as SLURM jobs through process_subject.batch. In the process_subject.batch change the "subject" variable to the ID of the subject you would like to process and the "name" to the subject ID so you can easily track the job.
 
 2) Within process_subject.batch, call preprocess_restingstate.sh with arguments of 1) subject and 2) "preprocessing_steps" to the preprocessing step you would like to complete in the following order:
-      * slicetime_fmri
-      * create_fieldmap_fmri
-      * coregister_fmri_to_MeanFM
-      * realign_unwarp_fmri	
-      * art_fmri 
-          
-      * coregister_t1_to_MeanFM
-      * segment_t1
-      * spm_norm_fmri
-      * spm_norm_t1
-      * level_one_stats (modify contrasts)
-          
-      * skull_strip_t1_4_ants
-      * n4_bias_correction
-      * ants_registration_Func_2_T1
-      * ants_apply_transform_Func_2_T1
-      * ants_apply_transform_Func_2_MNI
-      * smooth_fmri_ants
-      * level_one_stats_ants
-
       * slicetime_restingstate
       * create_fieldmap_restingstate
       * coregister_restingstate_to_MeanFM
@@ -107,6 +87,8 @@ The code expects a certain file and folder structure and may fail if that is not
       * ants_norm_restingstate
       * smooth_restingstate_ants
 3) Repeat steps 1-2 until completed all preprocessing steps (you can run all steps at once or run one step at a time)
+
+# CERES Extraction
 
 ## Check Results
 
