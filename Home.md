@@ -10,7 +10,7 @@ Data is stored in files, either .ima and .xlsx for Raw data and .nii, .img, .txt
 
 # Unpack Raw Data
 1) Edit the file_settings.txt and place in the subject folder.
-2) Run file_organize.sh <ID> from terminal command line, with ID replaced with the subject ID you would like to process.
+2) `Run file_organize.sh ID` from terminal command line, with `ID` replaced with the subject ID you would like to process.
 3) Visually check that the appropriate folder structures were created and files were moved and named appropriately.
 If you run file_organize.sh on Subject001 the new folder structure would resemble the folder structure shown below. The Processed Folder Names are up to the user and specified in the file_settings.txt.
 * CRUNCH
