@@ -28,7 +28,7 @@ If you run file_organize.sh on Subject001 the new folder structure would resembl
 The code expects a certain file and folder structure and may fail if that is not met. 
 
 # Save Subject Information
-2) Run save_subject_info.sh <ID> from terminal command line, with ID replaced with the subject ID you would like to process.
+2) Run `save_subject_info.sh <ID>` from terminal command line, with `ID `replaced with the subject ID you would like to process.
 
 # FMRI Processing Steps ####
 
