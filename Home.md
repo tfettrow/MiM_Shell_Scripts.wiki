@@ -124,8 +124,17 @@ Run the steps in this order (can append multiple steps together):
 7) run add_number_of_nodes_to_jpg.m to insert the # of nodes on image
 
 # CERES Extraction
+1) Rename T1.nii to <subject_id>.nii.gz and place in MiM_Data\Ceres_Raw_T1
+2) Upload <subject_id>.nii.gz to https://www.volbrain.upv.es/members.php Ceres Extraction tool
+3) Download native_1025.nii*.zip and place in MiM_Data\Ceres_Output_Native
+4) Setup batch_ceres.batch similar to the batch scripts described above. However instead of assigning a full Subject_dir, just provide the subject id to the processing script (i.e. this_subject=${subject_array[$SLURM_ARRAY_TASK_ID]} ).
+5) Run ./ceres_processing/ceres_processing.sh $Matlab_dir $Template_dir $this_subject <step1> <step2> <etc>:
+      * ceres_unzip
+      * coreg_func_to_ceresT1
+      * ceres_cb_mask_ants_norm
+      * ceres_smooth_ants_norm
+6) Check Normalizatino (i.e. * check_ceres_ants)
 
-## Check Results
 
 # Analyze Nback Data
 1) See [this_repo](https://github.com/tfettrow/analyze_nback_subject) for analyzing nback data
