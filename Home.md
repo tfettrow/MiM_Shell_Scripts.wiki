@@ -133,7 +133,7 @@ Run the steps in this order (can append multiple steps together):
       * coreg_func_to_ceresT1
       * ceres_cb_mask_ants_norm
       * ceres_smooth_ants_norm
-6) Check Normalizatino (i.e. * check_ceres_ants)
+6) Check Normalization (i.e. run step: check_ceres_ants within ceres_processing.sh)
 
 
 # Analyze Nback Data
