@@ -33,9 +33,33 @@ The code expects a certain file and folder structure and may fail if that is not
 # FMRI Processing Steps ####
 
 ## Preprocess fmri
-1) All processing steps should be submitted as SLURM jobs through process_subject.batch. In the process_subject.batch change the "subject" variable to the ID of the subject you would like to process and the "name" to the subject ID so you can easily track the job.
+1) All processing steps should be submitted as SLURM jobs through batch_fmri.batch. In the batch_fmri.batch change the "subject_array" variable to the subjects IDs you would like to process... subject_array=(1027 3024)
 
-2) Within process_subject.batch, call preprocess_fmri.sh with arguments of 1) subject and 2) "preprocessing_steps" to the preprocessing step you would like to complete in the following order:
+2) Within batch_fmri.batch, setup the slurm info at the top of the script. The #SBATCH --array=0 will submit a single job. Since in the example above I chose two subjects, in order to submit two subjects, #SBATCH --array=0-1.
+#!/bin/bash
+#SBATCH --job-name=batch_fmri		     	        # Job name
+#SBATCH --mail-type=END,FAIL          			# Mail events (NONE, BEGIN, END, FAIL, ALL)
+#SBATCH --mail-user=<tfettrow@ufl.edu>  		# Where to send mail	
+#SBATCH --ntasks=1                    			# Run a single task
+#SBATCH --mem=16000mb	                   	        # Memory limit
+#SBATCH --qos=rachaelseidler
+#SBATCH --time=96:00:00               			# Time limit hrs:min:sec
+#output=batch_fmri.%A_%a.log 	                        # Standard output and error log
+#SBATCH --array=0				        # array range
+
+3) setup the arguments within batch_fmri.batch for passing to the preprocess_fmri function (change according to your own path):
+subject=${subject_array[$SLURM_ARRAY_TASK_ID]}
+Subject_dir=/blue/rachaelseidler/share/FromExternal/Research_Projects_UF/CRUNCH/MiM_Data/${subject}
+Shell_dir=/blue/rachaelseidler/tfettrow/Crunch_Code/Shell_Scripts
+Matlab_dir=/blue/rachaelseidler/tfettrow/Crunch_Code/Matlab_Scripts
+Template_dir=/blue/rachaelseidler/tfettrow/Crunch_Code/MR_Templates
+
+
+3) Then within batch_fmri.batch:
+cd $Shell_dir
+./fmri_processing/preprocess_fmri.sh $Matlab_dir $Template_dir $Subject_dir slicetime_fmri 
+
+Run the steps in this order (can append multiple steps together):
       * slicetime_fmri
       * create_fieldmap_fmri
       * coregister_fmri_to_MeanFM
