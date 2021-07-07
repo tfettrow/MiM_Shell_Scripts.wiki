@@ -131,6 +131,7 @@ Run the steps in this order (can append multiple steps together):
 5) Run ./ceres_processing/ceres_processing.sh $Matlab_dir $Template_dir $this_subject <step1> <step2> <etc>:
       * ceres_unzip
       * coreg_func_to_ceresT1
+           * CANNOT run this step till at least have run unwarp realign for restingstate (or task based if doing that as well)
       * ceres_cb_mask_ants_norm
       * ceres_smooth_ants_norm
 6) Check Normalization (i.e. run step: check_ceres_ants within ceres_processing.sh)
