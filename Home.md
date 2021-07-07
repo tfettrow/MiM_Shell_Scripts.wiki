@@ -55,7 +55,7 @@ Matlab_dir=/blue/rachaelseidler/tfettrow/Crunch_Code/Matlab_Scripts
 Template_dir=/blue/rachaelseidler/tfettrow/Crunch_Code/MR_Templates
 
 
-3) Then within batch_fmri.batch:
+4) Then within batch_fmri.batch:
 cd $Shell_dir
 ./fmri_processing/preprocess_fmri.sh $Matlab_dir $Template_dir $Subject_dir slicetime_fmri 
 
@@ -75,7 +75,7 @@ Run the steps in this order (can append multiple steps together):
       * smooth_fmri_ants
       * level_one_stats_ants
            * Make sure the Condition_Onsets.csv are placed in the fMRI data folder
-3) Repeat steps 1-2 until completed all preprocessing steps (you can run all steps at once or run one step at a time)
+5) Repeat steps 1-2 until completed all preprocessing steps (you can run all steps at once or run one step at a time)
 
 ## Check Results
 1) Open spm in Matlab by typing the following syntax into Matlab command line "spm fmri"
@@ -86,27 +86,26 @@ Run the steps in this order (can append multiple steps together):
 * Assuming you started with fMRI preprocessing and already have unpacked all Raw data and saved subject info... if not see above.
 
 ## Preprocess Resting State
-1) All processing steps should be submitted as SLURM jobs through process_subject.batch. In the process_subject.batch change the "subject" variable to the ID of the subject you would like to process and the "name" to the subject ID so you can easily track the job.
+1) All processing steps should be submitted as SLURM jobs through batch_restingstate.batch. Edit the batch_restingstate.batch similar to "Preprocess fmri" in steps 2-4 above. Except running ./rsfmri_processing/preprocess_restingstate.sh..
 
-2) Within process_subject.batch, call preprocess_restingstate.sh with arguments of 1) subject and 2) "preprocessing_steps" to the preprocessing step you would like to complete in the following order:
+2) After setting up batch_restingstate.batch described above (step 1) the following steps should be run:
       * slicetime_restingstate
       * create_fieldmap_restingstate
-      * coregister_restingstate_to_MeanFM
       * realign_unwarp_restingstate
       * art_restingstate
            * DO NOT RUN FURTHER STEP UNTIL YOU CHECK ART OUTPUT!!
            * decide whether to include outliers as covariates or "chop" the run
            * if chopping, populate the outlier_removal_settings.txt accordingly
            * run remove_outlier_volumes      
-      * coregister_t1_to_MeanFM
-      * copy_skullstripped_biascorrected_t1_4_ants
+      * skull_strip_t1_4_ants (if running before fmri or a 3000 subject)
+      * copy_skullstripped_biascorrected_t1_4_ants (if running after fmri)
       * n4_bias_correct
       * ants_norm_restingstate
       * smooth_restingstate_ants
 3) Repeat steps 1-2 until completed all preprocessing steps (you can run all steps at once or run one step at a time)
 
 ##### steps for conn wb seed->voxel network creation
-1) conn network seed to voxel analysis
+1) conn network seed to voxel analysis (conn_setup_restingstate.m)
 2) identify peak coordinates (identify_seed_voxel_nodes.m) 
 3) combine the networks into cohesive ROI_settings file (combine_conn_node_networks.sh)
 4) create spheres for the nodes in ROI_settings (convert_voxel_rois_to_spheres.sh)
