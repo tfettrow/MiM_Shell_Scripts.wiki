@@ -36,16 +36,16 @@ The code expects a certain file and folder structure and may fail if that is not
 1) All processing steps should be submitted as SLURM jobs through batch_fmri.batch. In the batch_fmri.batch change the "subject_array" variable to the subjects IDs you would like to process... subject_array=(1027 3024)
 
 2) Within batch_fmri.batch, setup the slurm info at the top of the script. The #SBATCH --array=0 will submit a single job. Since in the example above I chose two subjects, in order to submit two subjects, #SBATCH --array=0-1.
-#!/bin/bash
-#SBATCH --job-name=batch_fmri		     	        # Job name
-#SBATCH --mail-type=END,FAIL          			# Mail events (NONE, BEGIN, END, FAIL, ALL)
-#SBATCH --mail-user=<tfettrow@ufl.edu>  		# Where to send mail	
-#SBATCH --ntasks=1                    			# Run a single task
-#SBATCH --mem=16000mb	                   	        # Memory limit
-#SBATCH --qos=rachaelseidler
-#SBATCH --time=96:00:00               			# Time limit hrs:min:sec
-#output=batch_fmri.%A_%a.log 	                        # Standard output and error log
-#SBATCH --array=0				        # array range
+    #!/bin/bash
+    #SBATCH --job-name=batch_fmri		     	        # Job name
+    #SBATCH --mail-type=END,FAIL          			# Mail events (NONE, BEGIN, END, FAIL, ALL)
+    #SBATCH --mail-user=<tfettrow@ufl.edu>  		        # Where to send mail	
+    #SBATCH --ntasks=1                    			# Run a single task
+    #SBATCH --mem=16000mb	                   	        # Memory limit
+    #SBATCH --qos=rachaelseidler
+    #SBATCH --time=96:00:00               			# Time limit hrs:min:sec
+    #output=batch_fmri.%A_%a.log 	                        # Standard output and error log
+    #SBATCH --array=0				                # array range
 
 3) setup the arguments within batch_fmri.batch for passing to the preprocess_fmri function (change according to your own path):
 subject=${subject_array[$SLURM_ARRAY_TASK_ID]}
