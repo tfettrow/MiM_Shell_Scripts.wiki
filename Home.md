@@ -45,19 +45,12 @@ The code expects a certain file and folder structure and may fail if that is not
            * decide whether to include outliers as covariates or "chop" the run
            * if chopping, populate the outlier_removal_settings.txt accordingly
            * run remove_outlier_volumes      
-      * coregister_t1_to_MeanFM
-      * segment_t1
-      * spm_norm_fmri
-      * spm_norm_t1
-      * level_one_stats (modify contrasts)
-           * Make sure the Condition_Onsets.csv are placed in the fMRI data folder
-      * skull_strip_t1_4_ants
       * n4_bias_correction
-      * ants_registration_Func_2_T1
-      * ants_apply_transform_Func_2_T1
-      * ants_apply_transform_Func_2_MNI
+      * check_skullstrip
+      * ants_norm_fmri
       * smooth_fmri_ants
       * level_one_stats_ants
+           * Make sure the Condition_Onsets.csv are placed in the fMRI data folder
 3) Repeat steps 1-2 until completed all preprocessing steps (you can run all steps at once or run one step at a time)
 
 ## Check Results
