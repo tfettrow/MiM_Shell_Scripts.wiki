@@ -36,16 +36,16 @@ The code expects a certain file and folder structure and may fail if that is not
 1) All processing steps should be submitted as SLURM jobs through batch_fmri.batch. In the batch_fmri.batch change the "subject_array" variable to the subjects IDs you would like to process... subject_array=(1027 3024)
 
 2) Within batch_fmri.batch, setup the slurm info at the top of the script. The #SBATCH --array=0 will submit a single job. Since in the example above I chose two subjects, in order to submit two subjects, #SBATCH --array=0-1.
-    #!/bin/bash
-    #SBATCH --job-name=batch_fmri
-    #SBATCH --mail-type=END,FAIL
-    #SBATCH --mail-user=<tfettrow@ufl.edu>
-    #SBATCH --ntasks=1
-    #SBATCH --mem=16000mb
-    #SBATCH --qos=rachaelseidler
-    #SBATCH --time=96:00:00
-    #output=batch_fmri.%A_%a.log
-    #SBATCH --array=0
+  * #!/bin/bash
+  * #SBATCH --job-name=batch_fmri
+  * #SBATCH --mail-type=END,FAIL
+  * #SBATCH --mail-user=<tfettrow@ufl.edu>
+  * #SBATCH --ntasks=1
+  * #SBATCH --mem=16000mb
+  * #SBATCH --qos=rachaelseidler
+  * #SBATCH --time=96:00:00
+  * #output=batch_fmri.%A_%a.log
+  * #SBATCH --array=0
 
 3) setup the arguments within batch_fmri.batch for passing to the preprocess_fmri function (change according to your own path):
 subject=${subject_array[$SLURM_ARRAY_TASK_ID]}
@@ -60,22 +60,22 @@ cd $Shell_dir
 ./fmri_processing/preprocess_fmri.sh $Matlab_dir $Template_dir $Subject_dir slicetime_fmri 
 
 Run the steps in this order (can append multiple steps together):
-      * slicetime_fmri
-      * create_fieldmap_fmri
-      * coregister_fmri_to_MeanFM
-      * realign_unwarp_fmri	
-      * art_fmri 
-           * DO NOT RUN FURTHER STEP UNTIL YOU CHECK ART OUTPUT!!
-           * decide whether to include outliers as covariates or "chop" the run
-           * if chopping, populate the outlier_removal_settings.txt accordingly
-           * run remove_outlier_volumes      
-      * n4_bias_correction
-      * skull_strip_t1_4_ants 
-      * check_skullstrip
-      * ants_norm_fmri
-      * smooth_fmri_ants
-      * level_one_stats_ants
-           * Make sure the Condition_Onsets.csv are placed in the fMRI data folder
+    * slicetime_fmri
+    * create_fieldmap_fmri
+    * coregister_fmri_to_MeanFM
+    * realign_unwarp_fmri	
+    * art_fmri 
+         * DO NOT RUN FURTHER STEP UNTIL YOU CHECK ART OUTPUT!!
+         * decide whether to include outliers as covariates or "chop" the run
+         * if chopping, populate the outlier_removal_settings.txt accordingly
+         * run remove_outlier_volumes      
+    * n4_bias_correction
+    * skull_strip_t1_4_ants 
+    * check_skullstrip
+    * ants_norm_fmri
+    * smooth_fmri_ants
+    * level_one_stats_ants
+         * Make sure the Condition_Onsets.csv are placed in the fMRI data folder
 
 5) Repeat steps 1-2 until completed all preprocessing steps (you can run all steps at once or run one step at a time)
 
