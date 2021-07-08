@@ -70,11 +70,13 @@ Run the steps in this order (can append multiple steps together):
            * if chopping, populate the outlier_removal_settings.txt accordingly
            * run remove_outlier_volumes      
       * n4_bias_correction
+      * skull_strip_t1_4_ants 
       * check_skullstrip
       * ants_norm_fmri
       * smooth_fmri_ants
       * level_one_stats_ants
            * Make sure the Condition_Onsets.csv are placed in the fMRI data folder
+
 5) Repeat steps 1-2 until completed all preprocessing steps (you can run all steps at once or run one step at a time)
 
 ## Check Results
