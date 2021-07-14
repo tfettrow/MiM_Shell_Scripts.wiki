@@ -76,22 +76,22 @@ cd $Shell_dir <br/>
 ./fmri_processing/preprocess_fmri.sh $Matlab_dir $Template_dir $Subject_dir slicetime_fmri 
 
 Run the steps in this order (can append multiple steps together): <br/>
-    * slicetime_fmri <br/>
-    * create_fieldmap_fmri <br/>
-    * coregister_fmri_to_MeanFM <br/>
-    * realign_unwarp_fmri <br/>	
-    * art_fmri <br/>
-         * DO NOT RUN FURTHER STEP UNTIL YOU CHECK ART OUTPUT!! <br/>
-         * decide whether to include outliers as covariates or "chop" the run <br/>
-         * if chopping, populate the outlier_removal_settings.txt accordingly <br/>
-         * run remove_outlier_volumes       <br/>
-    * n4_bias_correction <br/>
-    * skull_strip_t1_4_ants  <br/>
-    * check_skullstrip <br/>
-    * ants_norm_fmri <br/>
-    * smooth_fmri_ants <br/>
-    * level_one_stats_ants <br/>
-         * Make sure the Condition_Onsets.csv are placed in the fMRI data folder 
+      * slicetime_fmri <br/>
+      * create_fieldmap_fmri <br/>
+      * coregister_fmri_to_MeanFM <br/>
+      * realign_unwarp_fmri <br/>	
+      * art_fmri <br/>
+           * DO NOT RUN FURTHER STEP UNTIL YOU CHECK ART OUTPUT!! <br/>
+           * decide whether to include outliers as covariates or "chop" the run <br/>
+           * if chopping, populate the outlier_removal_settings.txt accordingly <br/>
+           * run remove_outlier_volumes       <br/>
+      * n4_bias_correction <br/>
+      * skull_strip_t1_4_ants  <br/>
+      * check_skullstrip <br/>
+      * ants_norm_fmri <br/>
+      * smooth_fmri_ants <br/>
+      * level_one_stats_ants <br/>
+           * Make sure the Condition_Onsets.csv are placed in the fMRI data folder 
 
 5) Repeat steps 1-2 until completed all preprocessing steps (you can run all steps at once or run one step at a time)
 
