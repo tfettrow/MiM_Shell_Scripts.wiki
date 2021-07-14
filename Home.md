@@ -8,10 +8,38 @@ Data is stored in files, either .ima and .xlsx for Raw data and .nii, .img, .txt
 * Clone these repositories: [Crunch_Shell_Scripts](https://github.com/tfettrow/Crunch_Shell_Scripts), [Crunch_Matlab](https://github.com/tfettrow/Crunch_Matlab), and [MR_Templates](https://github.com/tfettrow/MR_Templates) by following one of these [methods](https://confluence.atlassian.com/bitbucket/clone-a-repository-223217891.html)
 * Easiest solution I have found so far is to clone these repositories to your personal folder in the shared drive
 
-# Unpack Raw Data
-1) Edit the file_settings.txt and place in the subject folder.
-2) `Run file_organize.sh <ID>` from terminal command line, with `ID` replaced with the subject ID you would like to process.
-3) Visually check that the appropriate folder structures were created and files were moved and named appropriately.
+# First Steps
+1) Unpacking raw files, saving subject info, and skull stripping are the first steps (in that order). Use batch_start.batch to submit SLURM jobs through batch_start.batch. In the batch_start.batch change the "subject_array" variable to the subjects IDs you would like to process... subject_array=(1027 3024)
+
+2) Within batch_start.batch, setup the slurm info at the top of the script. The #SBATCH --array=0 will submit a single job. Since in the example above I chose two subjects, in order to submit two subjects, #SBATCH --array=0-1.
+  * #!/bin/bash
+  * #SBATCH --job-name=batch_fmri
+  * #SBATCH --mail-type=END,FAIL
+  * #SBATCH --mail-user=<tfettrow@ufl.edu>
+  * #SBATCH --ntasks=1
+  * #SBATCH --mem=8000mb
+  * #SBATCH --qos=rachaelseidler
+  * #SBATCH --time=96:00:00
+  * #output=batch_fmri.%A_%a.log
+  * #SBATCH --array=0-1
+
+3) setup the arguments within batch_start.batch for passing to the 3 scripts (change according to your own path):
+subject=${subject_array[$SLURM_ARRAY_TASK_ID]}
+Subject_dir=/blue/rachaelseidler/share/FromExternal/Research_Projects_UF/CRUNCH/MiM_Data/${subject}
+Shell_dir=/blue/rachaelseidler/tfettrow/Crunch_Code/Shell_Scripts
+Matlab_dir=/blue/rachaelseidler/tfettrow/Crunch_Code/Matlab_Scripts
+Template_dir=/blue/rachaelseidler/tfettrow/Crunch_Code/MR_Templates
+
+4) Then within batch_fmri.batch:
+cd $Shell_dir
+Run the steps in this order:
+./file_organization/file_organize.sh $Subject_dir
+./file_organization/save_subject_info.sh $Subject_dir $Matlab_dir
+./misc/biascorrect_and_skullstrip.sh $Matlab_dir $Template_dir $Subject_dir n4_bias_correction skull_strip_t1_4_ants
+
+### Folder Structure (Important!)
+1) Before running batch_start.batch, edit the file_settings.txt and place in the subject folder.
+2) After running, visually check that the appropriate folder structures were created and files were moved and named appropriately.
 If you run file_organize.sh on Subject001 the new folder structure would resemble the folder structure shown below. The Processed Folder Names are up to the user and specified in the file_settings.txt.
 * CRUNCH
   * Subject001
@@ -24,28 +52,16 @@ If you run file_organize.sh on Subject001 the new folder structure would resembl
     * Raw
       * MRI_files
 
-## File/folder naming convention
+### File/folder naming convention
 The code expects a certain file and folder structure and may fail if that is not met. 
 
-# Save Subject Information
-2) Run `save_subject_info.sh <ID>` from terminal command line, with `ID `replaced with the subject ID you would like to process.
 
 # FMRI Processing Steps ####
 
 ## Preprocess fmri
 1) All processing steps should be submitted as SLURM jobs through batch_fmri.batch. In the batch_fmri.batch change the "subject_array" variable to the subjects IDs you would like to process... subject_array=(1027 3024)
 
-2) Within batch_fmri.batch, setup the slurm info at the top of the script. The #SBATCH --array=0 will submit a single job. Since in the example above I chose two subjects, in order to submit two subjects, #SBATCH --array=0-1.
-  * #!/bin/bash
-  * #SBATCH --job-name=batch_fmri
-  * #SBATCH --mail-type=END,FAIL
-  * #SBATCH --mail-user=<tfettrow@ufl.edu>
-  * #SBATCH --ntasks=1
-  * #SBATCH --mem=16000mb
-  * #SBATCH --qos=rachaelseidler
-  * #SBATCH --time=96:00:00
-  * #output=batch_fmri.%A_%a.log
-  * #SBATCH --array=0
+2) Within batch_fmri.batch, setup the slurm info at the top of the script similar to what is described above.
 
 3) setup the arguments within batch_fmri.batch for passing to the preprocess_fmri function (change according to your own path):
 subject=${subject_array[$SLURM_ARRAY_TASK_ID]}
@@ -138,11 +154,18 @@ Run the steps in this order (can append multiple steps together):
       * ceres_smooth_ants_norm
 6) Check Normalization (i.e. run step: check_ceres_ants within ceres_processing.sh)
 
+# Structural (Cat12) Processing Steps ####
+1) Run Cat12StructuralAnalysis.m
+    * Submit a SLURM job through batch_struct.batch while modifying the arguments appropriately for Cat12StructuralAnalysis.m (either open the .m or take a look at previous batch_struct.batch versions.
+         * It is possible to run different steps within Cat12StructuralAnalysis, but best to run all the steps together, on all subjects. The default steps to run argument for running all steps is 'steps_to_run_vector',[1 0 1 0 1 1 1 1 1 1].
+    * If doing an ROI analysis, make sure the ROIs are modified to be compatible with CAT12 file dimensions (1.5mm voxels)
+    * If doing ROI analysis on surface data, convert volumes to surface (nii2gii.m)
 
-# Analyze Nback Data
-1) See [this_repo](https://github.com/tfettrow/analyze_nback_subject) for analyzing nback data
 
 # DWI Processing Steps ####
 In progress..
 # ASL Processing Steps ####
 In progress..
+
+# Analyze Nback Data
+1) See [this_repo](https://github.com/tfettrow/analyze_nback_subject) for analyzing nback data
