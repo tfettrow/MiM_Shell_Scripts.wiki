@@ -4,7 +4,7 @@
 ## Preprocess fmri
 1) All processing steps should be submitted as SLURM jobs through batch_fmri.batch. In the batch_fmri.batch change the "subject_array" variable to the subjects IDs you would like to process... subject_array=(1027 3024)
 
-2) Within batch_fmri.batch, setup the slurm info at the top of the script similar to what is described on 'Getting Started' page .
+2) Within batch_fmri.batch, setup the slurm info at the top of the script similar to what is described on 'Getting Started' page.
 
 3) setup the arguments within batch_fmri.batch for passing to the preprocess_fmri function (change according to your own path): <br/>
 subject=${subject_array[$SLURM_ARRAY_TASK_ID]} <br/>
