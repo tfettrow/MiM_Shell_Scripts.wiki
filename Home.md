@@ -160,6 +160,7 @@ Run the steps in this order (can append multiple steps together): <br/>
          * It is possible to run different steps within Cat12StructuralAnalysis, but best to run all the steps together, on all subjects. The default argument for running all steps is 'steps_to_run_vector',[1 0 1 0 1 1 1 1 1 1].
     * If doing an ROI analysis, make sure the ROIs are modified to be compatible with CAT12 file dimensions (1.5mm voxels)
     * If doing ROI analysis on surface data, convert volumes to surface (convert_nii2gii.m)
+         * after running nii2gii, make a new ROI_settings.txt to feed into surface data extraction scripts (extract_cortical_depth, extract_cortical_gyrification, extract_cortical_fractaldimension, extract_cortical_thickness)
 
 
 # DWI Processing Steps ####
