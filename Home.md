@@ -122,6 +122,7 @@ Run the steps in this order (can append multiple steps together): <br/>
       * smooth_restingstate_ants <br/>
 3) Repeat steps 1-2 until completed all preprocessing steps (you can run all steps at once or run one step at a time)
 
+## Identify "nodes" on external dataset
 ##### steps for conn wb seed->voxel network creation
 1) conn network seed to voxel analysis (conn_setup_restingstate.m) <br/>
 2) identify peak coordinates (identify_seed_voxel_nodes.m)  <br/>
