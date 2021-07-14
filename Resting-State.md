@@ -19,6 +19,12 @@
       * smooth_restingstate_ants <br/>
 3) Repeat steps 1-2 until completed all preprocessing steps (you can run all steps at once or run one step at a time)
 
+## Run Connectivity Analysis for Segregation Results (conn_setup_restingstate.m)
+* This currently has to be run including all subjects (have not figured out how to simply add a subject to existing project) <br/>
+* Also, this currently has to be run either locally or in UFRC on Demand. HG is having issues passing some arguments to Matlab <br/>
+* example conn_setup_restingstate('project_name','conn_mim_all','TR',1.5,'rs_folder', '04_rsfMRI', 'subjects',{'1002', '1004', '2042', '2052', '3024', '3029'},'group_names',{'ya','hoa','loa'},'group_ids',[1 1 2 2 3 3], 'primary_smoothed', 'smoothed_warpedToMNI_unwarpedRealigned_slicetimed_RestingState.nii', 'primary_unsmoothed', 'warpedToMNI_unwarpedRealigned_slicetimed_RestingState.nii', 'secondary_smoothed', 'smoothed_warpedToSUIT_CBmasked_coregToT1_unwarpedRealigned_slicetimed_RestingState.nii', 'secondary_unsmoothed', 'warpedToSUIT_CBmasked_coregToT1_unwarpedRealigned_slicetimed_RestingState.nii', 'roi_settings_filename', 'ROI_settings_conn_wu120_all_wb_cb.txt', 'primary_dataset','whole_brain')
+
+
 ## Identify "nodes" on external dataset
 ##### steps for conn wb seed->voxel network creation
 1) conn network seed to voxel analysis (conn_setup_restingstate.m) <br/>
