@@ -24,10 +24,10 @@ Run the steps in this order (can append multiple steps together): <br/>
       * coregister_fmri_to_MeanFM <br/>
       * realign_unwarp_fmri <br/>	
       * art_fmri <br/>
-           * DO NOT RUN FURTHER STEP UNTIL YOU CHECK ART OUTPUT!! <br/>
-           * decide whether to include outliers as covariates or "chop" the run <br/>
-           * if chopping, populate the outlier_removal_settings.txt accordingly <br/>
-           * run remove_outlier_volumes       <br/>
+            * DO NOT RUN FURTHER STEP UNTIL YOU CHECK ART OUTPUT!! <br/>
+            * decide whether to include outliers as covariates or "chop" the run <br/>
+            * if chopping, populate the outlier_removal_settings.txt accordingly <br/>
+            * run remove_outlier_volumes       <br/>
       * n4_bias_correction <br/>
       * skull_strip_t1_4_ants  <br/>
       * check_skullstrip <br/>
