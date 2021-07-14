@@ -24,10 +24,10 @@ Data is stored in files, either .ima and .xlsx for Raw data and .nii, .img, .txt
   * #SBATCH --array=0-1
 
 3) setup the arguments within batch_start.batch for passing to the 3 scripts (change according to your own path):
-subject=${subject_array[$SLURM_ARRAY_TASK_ID]}
-Subject_dir=/blue/rachaelseidler/share/FromExternal/Research_Projects_UF/CRUNCH/MiM_Data/${subject}
-Shell_dir=/blue/rachaelseidler/tfettrow/Crunch_Code/Shell_Scripts
-Matlab_dir=/blue/rachaelseidler/tfettrow/Crunch_Code/Matlab_Scripts
+subject=${subject_array[$SLURM_ARRAY_TASK_ID]} <br/><br/>
+Subject_dir=/blue/rachaelseidler/share/FromExternal/Research_Projects_UF/CRUNCH/MiM_Data/${subject} <br/><br/>
+Shell_dir=/blue/rachaelseidler/tfettrow/Crunch_Code/Shell_Scripts <br/><br/>
+Matlab_dir=/blue/rachaelseidler/tfettrow/Crunch_Code/Matlab_Scripts <br/><br/>
 Template_dir=/blue/rachaelseidler/tfettrow/Crunch_Code/MR_Templates
 
 4) Then within batch_fmri.batch:
