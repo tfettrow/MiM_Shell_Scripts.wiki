@@ -56,19 +56,6 @@ If you run file_organize.sh on Subject001 the new folder structure would resembl
 The code expects a certain file and folder structure and may fail if that is not met. 
 
 
-# CERES Extraction
-1) Rename T1.nii to <subject_id>.nii.gz and place in MiM_Data\Ceres_Raw_T1 <br/>
-2) Upload <subject_id>.nii.gz to https://www.volbrain.upv.es/members.php Ceres Extraction tool <br/>
-3) Download native_1025.nii*.zip and place in MiM_Data\Ceres_Output_Native <br/>
-4) Setup batch_ceres.batch similar to the batch scripts described above. However instead of assigning a full Subject_dir, just provide the subject id to the processing script (i.e. this_subject=${subject_array[$SLURM_ARRAY_TASK_ID]} ).<br/>
-5) Run ./ceres_processing/ceres_processing.sh $Matlab_dir $Template_dir $this_subject <step1> <step2> <etc>: <br/>
-      * ceres_unzip <br/>
-      * coreg_func_to_ceresT1 <br/>
-           * CANNOT run this step till at least have run unwarp realign for restingstate (or task based if doing that as well) <br/>
-      * ceres_cb_mask_ants_norm <br/>
-      * ceres_smooth_ants_norm <br/>
-6) Check Normalization (i.e. run step: check_ceres_ants within ceres_processing.sh)
-
 # Structural (Cat12) Processing Steps ####
 1) Run Cat12StructuralAnalysis.m
     * Submit a SLURM job through batch_struct.batch while modifying the arguments appropriately for Cat12StructuralAnalysis.m (either open the .m or take a look at previous batch_struct.batch versions.
