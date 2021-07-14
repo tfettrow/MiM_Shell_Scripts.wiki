@@ -56,5 +56,3 @@ If you run file_organize.sh on Subject001 the new folder structure would resembl
 The code expects a certain file and folder structure and may fail if that is not met. 
 
 
-# Analyze Nback Data
-1) See [this_repo](https://github.com/tfettrow/analyze_nback_subject) for analyzing nback data
