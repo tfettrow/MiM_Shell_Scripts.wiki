@@ -114,9 +114,8 @@ Run the steps in this order (can append multiple steps together): <br/>
            * DO NOT RUN FURTHER STEP UNTIL YOU CHECK ART OUTPUT!! <br/>
            * decide whether to include outliers as covariates or "chop" the run <br/>
            * if chopping, populate the outlier_removal_settings.txt accordingly <br/>
-           * run remove_outlier_volumes       <br/>
-      * skull_strip_t1_4_ants (if running before fmri or a 3000 subject) <br/>
-      * copy_skullstripped_biascorrected_t1_4_ants (if running after fmri) <br/>
+           * run remove_outlier_volumes <br/>
+      * copy_skullstripped_biascorrected_t1_4_ants <br/>
       * n4_bias_correct <br/>
       * ants_norm_restingstate <br/>
       * smooth_restingstate_ants <br/>
