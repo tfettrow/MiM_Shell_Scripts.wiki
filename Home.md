@@ -23,19 +23,19 @@ Data is stored in files, either .ima and .xlsx for Raw data and .nii, .img, .txt
   * #output=batch_fmri.%A_%a.log
   * #SBATCH --array=0-1
 
-3) setup the arguments within batch_start.batch for passing to the 3 scripts (change according to your own path):
+3) setup the arguments within batch_start.batch for passing to the 3 scripts (change according to your own path): <br/>
 subject=${subject_array[$SLURM_ARRAY_TASK_ID]} <br/>
 Subject_dir=/blue/rachaelseidler/share/FromExternal/Research_Projects_UF/CRUNCH/MiM_Data/${subject} <br/>
 Shell_dir=/blue/rachaelseidler/tfettrow/Crunch_Code/Shell_Scripts <br/>
 Matlab_dir=/blue/rachaelseidler/tfettrow/Crunch_Code/Matlab_Scripts <br/>
 Template_dir=/blue/rachaelseidler/tfettrow/Crunch_Code/MR_Templates
 
-4) Then within batch_fmri.batch:
-cd $Shell_dir
-Run the steps in this order:
-./file_organization/file_organize.sh $Subject_dir
-./file_organization/save_subject_info.sh $Subject_dir $Matlab_dir
-./misc/biascorrect_and_skullstrip.sh $Matlab_dir $Template_dir $Subject_dir n4_bias_correction skull_strip_t1_4_ants
+4) Then within batch_fmri.batch: <br/>
+cd $Shell_dir <br/>
+Run the steps in this order: <br/>
+./file_organization/file_organize.sh $Subject_dir <br/>
+./file_organization/save_subject_info.sh $Subject_dir $Matlab_dir <br/>
+./misc/biascorrect_and_skullstrip.sh $Matlab_dir $Template_dir $Subject_dir n4_bias_correction skull_strip_t1_4_ants <br/>
 
 ### Folder Structure (Important!)
 1) Before running batch_start.batch, edit the file_settings.txt and place in the subject folder.
@@ -63,16 +63,16 @@ The code expects a certain file and folder structure and may fail if that is not
 
 2) Within batch_fmri.batch, setup the slurm info at the top of the script similar to what is described above.
 
-3) setup the arguments within batch_fmri.batch for passing to the preprocess_fmri function (change according to your own path):
-subject=${subject_array[$SLURM_ARRAY_TASK_ID]}
-Subject_dir=/blue/rachaelseidler/share/FromExternal/Research_Projects_UF/CRUNCH/MiM_Data/${subject}
-Shell_dir=/blue/rachaelseidler/tfettrow/Crunch_Code/Shell_Scripts
-Matlab_dir=/blue/rachaelseidler/tfettrow/Crunch_Code/Matlab_Scripts
+3) setup the arguments within batch_fmri.batch for passing to the preprocess_fmri function (change according to your own path): <br/>
+subject=${subject_array[$SLURM_ARRAY_TASK_ID]} <br/>
+Subject_dir=/blue/rachaelseidler/share/FromExternal/Research_Projects_UF/CRUNCH/MiM_Data/${subject} <br/>
+Shell_dir=/blue/rachaelseidler/tfettrow/Crunch_Code/Shell_Scripts <br/>
+Matlab_dir=/blue/rachaelseidler/tfettrow/Crunch_Code/Matlab_Scripts <br/>
 Template_dir=/blue/rachaelseidler/tfettrow/Crunch_Code/MR_Templates
 
 
-4) Then within batch_fmri.batch:
-cd $Shell_dir
+4) Then within batch_fmri.batch: <br/>
+cd $Shell_dir <br/>
 ./fmri_processing/preprocess_fmri.sh $Matlab_dir $Template_dir $Subject_dir slicetime_fmri 
 
 Run the steps in this order (can append multiple steps together):
