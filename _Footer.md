@@ -1,1 +1,1 @@
-[Getting Started](full-URL-of-wiki-page)
+[Getting Started](https://github.com/tfettrow/MiM_Shell_Scripts/wiki/Getting-Started)
