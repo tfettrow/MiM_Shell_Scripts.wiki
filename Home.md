@@ -75,23 +75,23 @@ Template_dir=/blue/rachaelseidler/tfettrow/Crunch_Code/MR_Templates
 cd $Shell_dir <br/>
 ./fmri_processing/preprocess_fmri.sh $Matlab_dir $Template_dir $Subject_dir slicetime_fmri 
 
-Run the steps in this order (can append multiple steps together):
-    * slicetime_fmri
-    * create_fieldmap_fmri
-    * coregister_fmri_to_MeanFM
-    * realign_unwarp_fmri	
-    * art_fmri 
-         * DO NOT RUN FURTHER STEP UNTIL YOU CHECK ART OUTPUT!!
-         * decide whether to include outliers as covariates or "chop" the run
-         * if chopping, populate the outlier_removal_settings.txt accordingly
-         * run remove_outlier_volumes      
-    * n4_bias_correction
-    * skull_strip_t1_4_ants 
-    * check_skullstrip
-    * ants_norm_fmri
-    * smooth_fmri_ants
-    * level_one_stats_ants
-         * Make sure the Condition_Onsets.csv are placed in the fMRI data folder
+Run the steps in this order (can append multiple steps together): <br/>
+    * slicetime_fmri <br/>
+    * create_fieldmap_fmri <br/>
+    * coregister_fmri_to_MeanFM <br/>
+    * realign_unwarp_fmri <br/>	
+    * art_fmri <br/>
+         * DO NOT RUN FURTHER STEP UNTIL YOU CHECK ART OUTPUT!! <br/>
+         * decide whether to include outliers as covariates or "chop" the run <br/>
+         * if chopping, populate the outlier_removal_settings.txt accordingly <br/>
+         * run remove_outlier_volumes       <br/>
+    * n4_bias_correction <br/>
+    * skull_strip_t1_4_ants  <br/>
+    * check_skullstrip <br/>
+    * ants_norm_fmri <br/>
+    * smooth_fmri_ants <br/>
+    * level_one_stats_ants <br/>
+         * Make sure the Condition_Onsets.csv are placed in the fMRI data folder 
 
 5) Repeat steps 1-2 until completed all preprocessing steps (you can run all steps at once or run one step at a time)
 
@@ -106,52 +106,52 @@ Run the steps in this order (can append multiple steps together):
 ## Preprocess Resting State
 1) All processing steps should be submitted as SLURM jobs through batch_restingstate.batch. Edit the batch_restingstate.batch similar to "Preprocess fmri" in steps 2-4 above. Except running ./rsfmri_processing/preprocess_restingstate.sh..
 
-2) After setting up batch_restingstate.batch described above (step 1) the following steps should be run:
-      * slicetime_restingstate
-      * create_fieldmap_restingstate
-      * realign_unwarp_restingstate
-      * art_restingstate
-           * DO NOT RUN FURTHER STEP UNTIL YOU CHECK ART OUTPUT!!
-           * decide whether to include outliers as covariates or "chop" the run
-           * if chopping, populate the outlier_removal_settings.txt accordingly
-           * run remove_outlier_volumes      
-      * skull_strip_t1_4_ants (if running before fmri or a 3000 subject)
-      * copy_skullstripped_biascorrected_t1_4_ants (if running after fmri)
-      * n4_bias_correct
-      * ants_norm_restingstate
-      * smooth_restingstate_ants
+2) After setting up batch_restingstate.batch described above (step 1) the following steps should be run: <br/>
+      * slicetime_restingstate <br/>
+      * create_fieldmap_restingstate <br/>
+      * realign_unwarp_restingstate <br/>
+      * art_restingstate <br/>
+           * DO NOT RUN FURTHER STEP UNTIL YOU CHECK ART OUTPUT!! <br/>
+           * decide whether to include outliers as covariates or "chop" the run <br/>
+           * if chopping, populate the outlier_removal_settings.txt accordingly <br/>
+           * run remove_outlier_volumes       <br/>
+      * skull_strip_t1_4_ants (if running before fmri or a 3000 subject) <br/>
+      * copy_skullstripped_biascorrected_t1_4_ants (if running after fmri) <br/>
+      * n4_bias_correct <br/>
+      * ants_norm_restingstate <br/>
+      * smooth_restingstate_ants <br/>
 3) Repeat steps 1-2 until completed all preprocessing steps (you can run all steps at once or run one step at a time)
 
 ##### steps for conn wb seed->voxel network creation
-1) conn network seed to voxel analysis (conn_setup_restingstate.m)
-2) identify peak coordinates (identify_seed_voxel_nodes.m) 
-3) combine the networks into cohesive ROI_settings file (combine_conn_node_networks.sh)
-4) create spheres for the nodes in ROI_settings (convert_voxel_rois_to_spheres.sh)
-5) combine the sphere ROIs for each network in ROI_settings (add_rois_network.m)
-6) run displayNetworks.py in MRIcroGL
-7) run add_number_of_nodes_to_jpg.m to insert the # of nodes on image
-8) label the coordinates of nodes (label_coordinates.sh)
+1) conn network seed to voxel analysis (conn_setup_restingstate.m) <br/>
+2) identify peak coordinates (identify_seed_voxel_nodes.m)  <br/>
+3) combine the networks into cohesive ROI_settings file (combine_conn_node_networks.sh) <br/>
+4) create spheres for the nodes in ROI_settings (convert_voxel_rois_to_spheres.sh) <br/>
+5) combine the sphere ROIs for each network in ROI_settings (add_rois_network.m) <br/>
+6) run displayNetworks.py in MRIcroGL <br/>
+7) run add_number_of_nodes_to_jpg.m to insert the # of nodes on image <br/>
+8) label the coordinates of nodes (label_coordinates.sh) 
 
 ##### steps for inclusion of cb analysis
-1) cb mask the wb spmT (conn_mask_wb_for_cb_analysis.m)
-2) run steps 1-4 above on cb and wb seed->voxel results
-3) combine wb and cb settings files (combine_wb_and_cb_settings_files.sh)
-4) label the coordinates of nodes (label_coordinates.sh)
-5) call 5 (above) on the combined ROI_settings_XX_wb_cb.txt
-6) run displayNetworks.py in MRIcroGL
+1) cb mask the wb spmT (conn_mask_wb_for_cb_analysis.m) <br/>
+2) run steps 1-4 above on cb and wb seed->voxel results <br/>
+3) combine wb and cb settings files (combine_wb_and_cb_settings_files.sh) <br/>
+4) label the coordinates of nodes (label_coordinates.sh) <br/>
+5) call 5 (above) on the combined ROI_settings_XX_wb_cb.txt <br/>
+6) run displayNetworks.py in MRIcroGL <br/>
 7) run add_number_of_nodes_to_jpg.m to insert the # of nodes on image
 
 # CERES Extraction
-1) Rename T1.nii to <subject_id>.nii.gz and place in MiM_Data\Ceres_Raw_T1
-2) Upload <subject_id>.nii.gz to https://www.volbrain.upv.es/members.php Ceres Extraction tool
-3) Download native_1025.nii*.zip and place in MiM_Data\Ceres_Output_Native
-4) Setup batch_ceres.batch similar to the batch scripts described above. However instead of assigning a full Subject_dir, just provide the subject id to the processing script (i.e. this_subject=${subject_array[$SLURM_ARRAY_TASK_ID]} ).
-5) Run ./ceres_processing/ceres_processing.sh $Matlab_dir $Template_dir $this_subject <step1> <step2> <etc>:
-      * ceres_unzip
-      * coreg_func_to_ceresT1
-           * CANNOT run this step till at least have run unwarp realign for restingstate (or task based if doing that as well)
-      * ceres_cb_mask_ants_norm
-      * ceres_smooth_ants_norm
+1) Rename T1.nii to <subject_id>.nii.gz and place in MiM_Data\Ceres_Raw_T1 <br/>
+2) Upload <subject_id>.nii.gz to https://www.volbrain.upv.es/members.php Ceres Extraction tool <br/>
+3) Download native_1025.nii*.zip and place in MiM_Data\Ceres_Output_Native <br/>
+4) Setup batch_ceres.batch similar to the batch scripts described above. However instead of assigning a full Subject_dir, just provide the subject id to the processing script (i.e. this_subject=${subject_array[$SLURM_ARRAY_TASK_ID]} ).<br/>
+5) Run ./ceres_processing/ceres_processing.sh $Matlab_dir $Template_dir $this_subject <step1> <step2> <etc>: <br/>
+      * ceres_unzip <br/>
+      * coreg_func_to_ceresT1 <br/>
+           * CANNOT run this step till at least have run unwarp realign for restingstate (or task based if doing that as well) <br/>
+      * ceres_cb_mask_ants_norm <br/>
+      * ceres_smooth_ants_norm <br/>
 6) Check Normalization (i.e. run step: check_ceres_ants within ceres_processing.sh)
 
 # Structural (Cat12) Processing Steps ####
