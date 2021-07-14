@@ -5,4 +5,4 @@
 [Structural (CAT12)](https://github.com/tfettrow/MiM_Shell_Scripts/wiki/Structural-(CAT12)) <br/>
 [DTI](https://github.com/tfettrow/MiM_Shell_Scripts/wiki/DTI) <br/>
 [ASL](https://github.com/tfettrow/MiM_Shell_Scripts/wiki/ASL) <br/>
-[Nback Behavioral](https://github.com/tfettrow/MiM_Shell_Scripts/wiki/Getting-Started) <br/>
+[Nback Behavioral](https://github.com/tfettrow/MiM_Shell_Scripts/wiki/Nback-Behavioral-Data) <br/>
