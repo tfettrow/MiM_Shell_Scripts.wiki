@@ -36,7 +36,7 @@ Run the steps in this order (can append multiple steps together): <br/>
       * level_one_stats_ants <br/>
            * Make sure the Condition_Onsets.csv are placed in the fMRI data folder 
 
-5) Repeat steps 1-2 until completed all preprocessing steps (you can run all steps at once or run one step at a time)
+5) Repeat the above steps until completed all preprocessing steps (you can run all steps at once or run one step at a time)
 
 ## Check Results
 1) Open spm in Matlab by typing the following syntax into Matlab command line "spm fmri"
