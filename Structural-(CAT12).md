@@ -6,4 +6,10 @@
          * It is possible to run different steps within Cat12StructuralAnalysis, but best to run all the steps together, on all subjects. The default argument for running all steps is 'steps_to_run_vector',[1 0 1 0 1 1 1 1 1 1].
     * If doing an ROI analysis, make sure the ROIs are modified to be compatible with CAT12 file dimensions (1.5mm voxels)
     * If doing ROI analysis on surface data, convert volumes to surface (convert_nii2gii.m)
-         * after running nii2gii, make a new ROI_settings.txt to feed into surface data extraction scripts (extract_cortical_depth, extract_cortical_gyrification, extract_cortical_fractaldimension, extract_cortical_thickness)
+         * after running nii2gii, make a new ROI_settings.txt to feed into surface data extraction scripts 
+    * For GMV values run export_gmv_rois.sh (see the top of script for argument details) and then plot_Cat12_
+    * Run plot_CAT12_results.m for GMV scores and figs (see top of script for arguments)
+    * Run extract_cortical_depth 
+    * Run extract_cortical_gyrification
+    * Run extract_cortical_fractaldimension
+    * Run extract_cortical_thickness
