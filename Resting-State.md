@@ -20,6 +20,7 @@
 3) Repeat steps 1-2 until completed all preprocessing steps (you can run all steps at once or run one step at a time)
 
 ## Connectivity analysis for segregation scores
+1) Need cerebellum normalized for this step (
 1) Run conn_setup_restingstate.m
 * This currently has to be run including all subjects (have not figured out how to simply add a subject to existing project) <br/>
 * Also, this currently has to be run either locally or in UFRC on Demand. HG is having issues passing some arguments to Matlab <br/>
