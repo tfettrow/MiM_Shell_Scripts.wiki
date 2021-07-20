@@ -7,8 +7,9 @@
     * If doing an ROI analysis, make sure the ROIs are modified to be compatible with CAT12 file dimensions (1.5mm voxels)
     * If doing ROI analysis on surface data, convert volumes to surface (convert_nii2gii.m)
          * after running nii2gii, make a new ROI_settings.txt to feed into surface data extraction scripts 
-    * For GMV values run export_gmv_rois.sh (see the top of script for argument details) and then plot_Cat12_
+    * For GMV values run export_gmv_rois.sh (see the top of script for argument details)
     * Run plot_CAT12_results.m for GMV scores and figs (see top of script for arguments)
+        * Run plot_dti_histogram.m for number of voxels spanning intensity values (see top of script for arguments)
     * Run extract_cortical_depth.m 
     * Run extract_cortical_gyrification.m
     * Run extract_cortical_fractaldimension.m
