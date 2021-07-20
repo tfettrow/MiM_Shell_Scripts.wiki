@@ -20,12 +20,12 @@
 3) Repeat steps 1-2 until completed all preprocessing steps (you can run all steps at once or run one step at a time)
 
 ## Connectivity analysis for segregation scores
-1) Need cerebellum normalized for this step (
-1) Run conn_setup_restingstate.m
+1) Need cerebellum normalized for this step ([CERES](https://github.com/tfettrow/MiM_Shell_Scripts/wiki/CERES)) <br/>
+2) Run conn_setup_restingstate.m
 * This currently has to be run including all subjects (have not figured out how to simply add a subject to existing project) <br/>
 * Also, this currently has to be run either locally or in UFRC on Demand. HG is having issues passing some arguments to Matlab <br/>
 * example: conn_setup_restingstate('project_name','conn_mim_all','TR',1.5,'rs_folder', '04_rsfMRI', 'subjects',{'1002', '1004', '2042', '2052', '3024', '3029'},'group_names',{'ya','hoa','loa'},'group_ids',[1 1 2 2 3 3], 'primary_smoothed', 'smoothed_warpedToMNI_unwarpedRealigned_slicetimed_RestingState.nii', 'primary_unsmoothed', 'warpedToMNI_unwarpedRealigned_slicetimed_RestingState.nii', 'secondary_smoothed', 'smoothed_warpedToSUIT_CBmasked_coregToT1_unwarpedRealigned_slicetimed_RestingState.nii', 'secondary_unsmoothed', 'warpedToSUIT_CBmasked_coregToT1_unwarpedRealigned_slicetimed_RestingState.nii', 'roi_settings_filename', 'ROI_settings_conn_wu120_all_wb_cb.txt', 'primary_dataset','whole_brain')
-2) Then run subject_segregation.m
+3) Then run subject_segregation.m
  * subject_segregation('conn_project_name','conn_mim_wb_20210324','roi_settings_filename','ROI_settings_conn_wu120_all_wb_cb.txt','seed_names',{'left_hand','medial_prefrontal_cortex_post_cingulate','right_mouth','left_aud_cortex','right_post_ips','left_insular','dACC','visual_cortex','left_dlpfc','right_dlpfc','left_acc','right_acc'},'separate_groups',1, 'plot_figures', 1, 'save_figures', 1,'no_labels',0, 'export_figures', 0, 'correlate_outcomes', 0, 'save_scores',1)
 
 
