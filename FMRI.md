@@ -38,6 +38,11 @@ Run the steps in this order (can append multiple steps together): <br/>
 
 5) Repeat the above steps until completed all preprocessing steps (you can run all steps at once or run one step at a time)
 
+## Export Betas
+1) Run export_fmri_rois_to_redcap.sh for each task to produce beta value .csvs for upload to redcap
+2) Run identify_individual_discrete_crunch.m to obtain CRUNCH and max betas scores
+3) Run average_individual_discrete_crunch.m to obtain group average CRUNCH scores
+
 ## Check Results
 1) Open spm in Matlab by typing the following syntax into Matlab command line "spm fmri"
 2) Click "Results" and navigate to the SPM.mat Results file of interest
