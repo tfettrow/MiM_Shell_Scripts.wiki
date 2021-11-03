@@ -30,7 +30,7 @@ Shell_dir=/blue/rachaelseidler/tfettrow/Crunch_Code/Shell_Scripts <br/>
 Matlab_dir=/blue/rachaelseidler/tfettrow/Crunch_Code/Matlab_Scripts <br/>
 Template_dir=/blue/rachaelseidler/tfettrow/Crunch_Code/MR_Templates
 
-4) Then within batch_fmri.batch: <br/>
+4) Then within batch_start.batch: <br/>
 cd $Shell_dir <br/>
 Run the steps in this order: <br/>
 ./file_organization/file_organize.sh $Subject_dir <br/>
