@@ -10,9 +10,10 @@
     * For GMV values run export_gmv_rois.sh (see the top of script for argument details)
     * Run plot_CAT12_results.m for GMV scores and figs (see top of script for arguments)
         * Run plot_dti_histogram.m for number of voxels spanning intensity values (see top of script for arguments)
-    * Run extract_cortical_depth.m 
-    * Run extract_cortical_gyrification.m
-    * Run extract_cortical_fractaldimension.m
-    * Run extract_cortical_thickness.m
+    * Due to cortical metrics being in gifti (as opposed to nifti) spm syntax is used to extract roi values
+        * Run extract_cortical_depth.m 
+        * Run extract_cortical_gyrification.m
+        * Run extract_cortical_fractaldimension.m
+        * Run extract_cortical_thickness.m
 
 example of extract surface script : extract_cortical_gyrification('roi_settings_filename', 'ROI_settings_CAT12surf_wfuMasked.txt', 'subjects', {'1002','1004','1007','1009','1010', '1011','1013','1020','1022','1027','1024','2021','2015','2002','2018','2017','2012','2025','2020','2026', '2023','2022','2007','2013','2008','2033','2034','2037', '2052','2042','3004','3006','3007','3008'},'group_names',{'YA' 'hOA' 'lOA'},'group_ids',[1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 3 3 3 3],'save_figures',1, 'no_labels', 0, 'save_scores', 1)
