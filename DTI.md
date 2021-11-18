@@ -18,5 +18,5 @@
 3) Repeat steps 1-2 until completed all preprocessing steps (you can run all steps at once or run one step at a time)
 
 ## TBSS
-1) Run Run_TBSS.sh
-2) Run export_dti_rois.sh
+1) Run Run_TBSS.sh (only first 3 steps are necessary for obtaining the warps that are used in the next step.. step 4 is for tbss stats)
+2) Run export_dti_rois.sh 
