@@ -2,7 +2,7 @@
 * Assuming you started with fMRI preprocessing and already have unpacked all Raw data and saved subject info... if not see 'Getting Started' and 'FMRI' steps.
 
 ## Preprocess Resting State
-1) All processing steps should be submitted as SLURM jobs through batch_restingstate.batch. Edit the batch_restingstate.batch similar to "Preprocess fmri" in steps 2-4 above. Except running ./rsfmri_processing/preprocess_restingstate.sh..
+1) All processing steps should be submitted as SLURM jobs through batch_restingstate.batch. Edit the batch_restingstate.batch similar to "Preprocess fmri" in steps 2-4.
 
 2) After setting up batch_restingstate.batch described above (step 1) the following steps should be run: <br/>
       * slicetime_restingstate <br/>
