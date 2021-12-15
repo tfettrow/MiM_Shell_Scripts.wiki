@@ -3,7 +3,7 @@
 * Assuming you started with fMRI preprocessing and already have unpacked all Raw data and saved subject info... if not see 'Getting Started' and 'FMRI' steps.
 
 ## Preprocess Resting State
-1) All processing steps should be submitted as SLURM jobs through batch_dwi.batch. Edit the batch_dwi.batch similar to "Preprocess fmri" in steps 2-4 above. Except running ./dwi_processing/preprocess_dwi.sh.
+1) All processing steps should be submitted as SLURM jobs through batch_dwi.batch. Edit the batch_dwi.batch similar to "Preprocess fmri" in steps 2-4 above. 
 
 2) After setting up batch_dwi.batch described above (step 1) the following steps should be run: <br/>
       * drift_correction
