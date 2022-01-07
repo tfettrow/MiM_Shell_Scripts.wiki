@@ -15,6 +15,6 @@
       * 3) Repeat steps 1-2 until completed all preprocessing steps (you can run all steps at once or run one step at a time)
 
 ## Extract ROI data and plot
-1) Run export_dti_rois.sh 
+1) Run export_asl_rois_to_redcap.sh 
 2) Run plot_asl_meanresults.m (for avg of whole brain)
 3) Run plot_asl_results.m (for rois) 
